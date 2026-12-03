@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerbridgeV.0 - AI Powered Job Portal</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 20%, #102a36 0%, #091217 45%, #070b0e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="pb-20 md:pb-12">
+
+    <!-- Navbar -->
+    <nav class="max-w-7xl mx-auto px-5 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <svg class="w-8 h-8 text-sky-400" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 22h26M6 22V12M26 22V12M6 12c4 6 16 6 20 0M11 15v7M16 16v6M21 15v7" stroke-linecap="round"/>
+            </svg>
+            <span class="text-xl font-bold tracking-tight">Careerbridge<span class="text-sky-400 text-sm font-semibold ml-1">V.0</span></span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-8 text-sm text-gray-300 font-medium">
+            <a href="#" class="hover:text-white transition">Explore Jobs</a>
+            <a href="#" class="hover:text-white transition">AI Resume Match</a>
+            <a href="#" class="hover:text-white transition">Companies</a>
+            <a href="#" class="hover:text-white transition">Salary Insights</a>
+        </div>
+
+        <button class="px-5 py-2 rounded-lg border border-sky-400/50 text-sm font-medium text-white hover:bg-sky-400/10 transition">
+            Get Started
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-5 pt-6 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Hero Text & Search -->
+        <div class="lg:col-span-7 space-y-6">
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.15] tracking-tight">
+                Find your next opportunity, <br>
+                <span class="text-white">powered by AI.</span>
+            </h1>
+
+            <!-- Search Bar -->
+            <div class="bg-[#131d24] border border-white/10 p-2 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-2xl shadow-xl">
+                <div class="flex items-center gap-2.5 px-3 py-2 flex-1">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" placeholder="Search role, skill, or company..." class="bg-transparent text-sm text-white placeholder-gray-400 focus:outline-none w-full">
+                </div>
+                
+                <div class="hidden sm:block w-[1px] h-6 bg-white/10"></div>
+
+                <div class="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 cursor-pointer">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Dhaka / Remote</span>
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+
+                <button class="bg-white text-gray-950 font-semibold text-sm px-6 py-2.5 rounded-lg hover:bg-gray-200 transition">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Right AI Resume Preview Card -->
+        <div class="lg:col-span-5">
+            <div class="bg-[#f8fafc] text-gray-900 rounded-xl p-5 shadow-2xl border border-white/20 max-w-md mx-auto">
+                <div class="flex items-center gap-3.5 pb-4 border-b border-gray-200">
+                    <img src="https://unsplash.com" alt="Alex Morgan" class="w-14 h-14 rounded-lg object-cover">
+                    <div>
+                        <h3 class="font-bold text-base text-gray-900">Alex Morgan</h3>
+                        <p class="text-xs text-gray-500">Senior Software & AI Engineer</p>
+                        <div class="mt-1.5 inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                            <span>96% AI Match</span> • <span>Top 5% Applicant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3.5 space-y-3 text-xs">
+                    <div>
+                        <p class="font-bold text-gray-700 mb-1">Experience</p>
+                        <div class="flex justify-between text-gray-500 text-[11px]">
+                            <span>2021 - 2024</span>
+                            <span class="font-semibold text-gray-800">Alex Morgan - Senior Software & AI Engineer</span>
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                            Led scalable AI model deployment, automated ML pipelines, and cloud infrastructure optimization.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-700 mb-1.5">Skills</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-[11px] font-medium">Python</span>
+                            <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-[11px] font-medium">PyTorch</span>
+                            <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-[11px] font-medium">AWS</span>
+                            <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-[11px] font-medium">LLM Ops</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 border-t border-gray-200 flex justify-between text-[11px] text-gray-500">
+                        <span class="font-bold text-gray-700">Education</span>
+                        <span>B.Sc. in Computer Science & Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="max-w-7xl mx-auto px-5 py-6">
+        <h2 class="text-lg font-semibold mb-4">Browse by Category</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <!-- Card 1 -->
+            <div class="rounded-xl p-5 bg-gradient-to-br from-emerald-600/80 to-teal-900/90 border border-white/10 hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between h-32">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
+                </div>
+                <span class="font-semibold text-sm">Government Jobs</span>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="rounded-xl p-5 bg-gradient-to-br from-sky-500/80 to-blue-800/90 border border-white/10 hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between h-32">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                </div>
+                <span class="font-semibold text-sm">Remote Work</span>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="rounded-xl p-5 bg-gradient-to-br from-amber-500/80 to-yellow-800/90 border border-white/10 hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between h-32">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                </div>
+                <span class="font-semibold text-sm">Internships</span>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="rounded-xl p-5 bg-gradient-to-br from-purple-600/80 to-indigo-950/90 border border-white/10 hover:scale-[1.02] transition cursor-pointer flex flex-col justify-between h-32">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center">
+  
